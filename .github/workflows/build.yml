@@ -19,12 +19,12 @@ jobs:
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-21"
           echo "SDK=$ANDROID_HOME" >> $GITHUB_ENV
 
-            - name: Compilar
+      - name: Compilar
         run: |
           sed -i 's#^JAR=.*#JAR="$SDK/platforms/android-21/android.jar"#' build.sh
           bash build.sh
           readelf -A libs/armeabi/libpockettest.so | grep -i Tag_CPU_arch || true
-          
+
       - uses: actions/upload-artifact@v4
         with:
           name: PocketTest-apk
