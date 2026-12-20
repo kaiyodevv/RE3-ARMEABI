@@ -29,3 +29,8 @@ jobs:
         with:
           name: PocketTest-apk
           path: out/PocketTest.apk
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 8
